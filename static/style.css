@@ -1,0 +1,91 @@
+/* Full page background */
+html, body {
+    height: 100%;
+    margin: 0;
+    background-color: #0e0303 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0;
+}
+
+/* Center container */
+.container {
+    min-height: 100%;
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #807d7d !important;
+}
+
+/* Card container */
+.card {
+    background-color: #2b2b2b;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    width: 1000px;
+    height: 500px;
+}
+
+/* Headings */
+h2, h4 {
+    color: #00c6ff;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Form labels */
+label {
+    color: #eeecec;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* Inputs & dropdowns */
+input, select {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #3a3a3a !important;
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #00c6ff !important;
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.6);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    padding: 12px;
+    margin-top: 15px;
+    color: #fff;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #0056b3, #0088cc);
+    transform: scale(1.05);
+}
+
+/* Recommendations list */
+.list-group-item {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border: 1px solid #333;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.list-group-item strong {
+    color: #00c6ff;
+}
