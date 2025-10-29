@@ -5,11 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock Risk Analyzer</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="bg-light">
     <div class="container mt-5">
-        <div class="card shadow-lg p-4">
+        <!-- Featured Stocks Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h3 class="text-center mb-4 fade-in">📈 Featured Stocks</h3>
+                <div class="row">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card stock-card fade-in">
+                            <div class="card-body text-center">
+                                <i class="bi bi-apple fs-1 text-primary"></i>
+                                <h5 class="card-title">AAPL</h5>
+                                <p class="card-text">$150.00 <span class="text-success">+2.5%</span></p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#stockModal" data-symbol="AAPL">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card stock-card fade-in">
+                            <div class="card-body text-center">
+                                <i class="bi bi-google fs-1 text-danger"></i>
+                                <h5 class="card-title">GOOGL</h5>
+                                <p class="card-text">$2800.00 <span class="text-danger">-1.2%</span></p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#stockModal" data-symbol="GOOGL">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card stock-card fade-in">
+                            <div class="card-body text-center">
+                                <i class="bi bi-microsoft fs-1 text-info"></i>
+                                <h5 class="card-title">MSFT</h5>
+                                <p class="card-text">$300.00 <span class="text-success">+1.8%</span></p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#stockModal" data-symbol="MSFT">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="card stock-card fade-in">
+                            <div class="card-body text-center">
+                                <i class="bi bi-lightning-charge fs-1 text-warning"></i>
+                                <h5 class="card-title">TSLA</h5>
+                                <p class="card-text">$250.00 <span class="text-success">+5.0%</span></p>
+                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#stockModal" data-symbol="TSLA">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <button class="btn btn-secondary" id="refreshStocks">Refresh Stocks</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="card shadow-lg p-4 fade-in">
+            <h4 class="text-center mb-4">🔍 Search Stocks</h4>
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" id="stockSearch" placeholder="Enter stock symbol (e.g., AAPL)">
+                <button class="btn btn-primary" id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <!-- Recommendation Form -->
+        <div class="card shadow-lg p-4 mt-4 fade-in">
             <h2 class="text-center mb-4">📊 Stock Recommendation System</h2>
             <form action="/recommend" method="POST">
                 <div class="mb-3">
@@ -29,20 +92,41 @@
         </div>
 
         {% if recommendations %}
-        <div class="card shadow-lg p-4 mt-4">
+        <div class="card shadow-lg p-4 mt-4 fade-in">
             <h4>Top Recommendations:</h4>
             <ul class="list-group">
                 {% for stock in recommendations %}
                 <li class="list-group-item">
-                    <strong>{{ stock.symbol }}</strong> | 
-                    Price: ${{ stock.current_price }} | 
-                    Risk: {{ stock.risk }} | 
+                    <strong>{{ stock.symbol }}</strong> |
+                    Price: ${{ stock.current_price }} |
+                    Risk: {{ stock.risk }} |
                     Change: {{ "%.2f"|format(stock.change_percent) }}%
                 </li>
                 {% endfor %}
             </ul>
         </div>
         {% endif %}
+
+        <!-- Modal for Stock Details -->
+        <div class="modal fade" id="stockModal" tabindex="-1" aria-labelledby="stockModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="stockModalLabel">Stock Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="modalContent">Details for selected stock will appear here.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
